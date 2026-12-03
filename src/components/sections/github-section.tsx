@@ -26,16 +26,66 @@ type ContributionData = {
   contributions: Contribution[];
 };
 
-async function fetchContributions(): Promise<ContributionData | null> {
+const CONTRIBUTION_CACHE_TTL = 3600 * 1000;
+let cachedContributions:
+  | { data: ContributionData | null; expiresAt: number }
+  | undefined;
+let pendingContributions: Promise<ContributionData | null> | undefined;
+
+async function requestContributions(): Promise<ContributionData | null> {
   try {
-    const res = await fetch(
-      "https://github-contributions-api.jogruber.de/v4/rheaadotcom?y=last",
-      { next: { revalidate: 3600 } }
-    );
-    if (!res.ok) return null;
-    return res.json() as Promise<ContributionData>;
+    const signal = AbortSignal.timeout(3000);
+    const timeout = new Promise<never>((_, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), {
+        once: true,
+      });
+    });
+    const request = async (): Promise<ContributionData | null> => {
+      const res = await fetch(
+        "https://github-contributions-api.jogruber.de/v4/rheaadotcom?y=last",
+        {
+          next: { revalidate: 3600 },
+          signal,
+        }
+      );
+      if (!res.ok) return null;
+      const data: unknown = await res.json();
+      if (!data || typeof data !== "object") return null;
+
+      const contributionData = data as Partial<ContributionData>;
+      if (
+        !Array.isArray(contributionData.contributions) ||
+        contributionData.contributions.length === 0 ||
+        typeof contributionData.total?.lastYear !== "number"
+      ) {
+        return null;
+      }
+
+      return contributionData as ContributionData;
+    };
+
+    return await Promise.race([request(), timeout]);
   } catch {
     return null;
+  }
+}
+
+async function fetchContributions(): Promise<ContributionData | null> {
+  if (cachedContributions && cachedContributions.expiresAt > Date.now()) {
+    return cachedContributions.data;
+  }
+
+  const pending =
+    pendingContributions ?? (pendingContributions = requestContributions());
+  try {
+    const data = await pending;
+    cachedContributions = {
+      data,
+      expiresAt: Date.now() + CONTRIBUTION_CACHE_TTL,
+    };
+    return data;
+  } finally {
+    if (pendingContributions === pending) pendingContributions = undefined;
   }
 }
 

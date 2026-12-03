@@ -7,11 +7,6 @@ Science and Engineering student graduating in 2027. The site should feel
 like a creative engineering notebook: dark, technical, personal, and
 highly readable.
 
-Design direction: reference-inspired, but more premium. Take
-inspiration from the composition of [https://mittalparth.dev/](https://mittalparth.dev/)
-without copying its source code, proprietary assets, exact page layout, or
-personal content.
-
 The portfolio should communicate:
 
 - Full-stack engineering ability

@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import { Caveat, Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geist = Geist({
+const geist = localFont({
+  src: "./fonts/geist-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const caveat = Caveat({
+const caveat = localFont({
+  src: "./fonts/Caveat-Variable.ttf",
   variable: "--font-handwritten",
-  subsets: ["latin"],
+  weight: "400 700",
+  fallback: ["cursive"],
 });
 
 export const metadata: Metadata = {

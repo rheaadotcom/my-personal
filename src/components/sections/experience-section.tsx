@@ -1,6 +1,8 @@
+
 import { ArrowUpRight, Briefcase, Calendar, CodeXml, GraduationCap, Sparkles } from "lucide-react";
 import { experiences } from "@/data/experience";
 import { portfolio } from "@/data/portfolio";
+import { TimelineCard, TimelineEntry } from "@/components/ui/timeline-card";
 
 export function ExperienceSection() {
   const hasExperiences = experiences.length > 0;
@@ -35,20 +37,24 @@ export function ExperienceSection() {
         </header>
 
         {hasExperiences ? (
-          <div className="experience-timeline">
-            {experiences.map((exp) => (
-              <article key={exp.id} className="experience-item">
-                <div className="experience-period">
-                  <Calendar size={13} aria-hidden="true" />
-                  <span>{exp.period}</span>
-                </div>
-                <div className="experience-details">
-                  <div className="experience-topline">
-                    <h3 className="experience-role">{exp.role}</h3>
-                    <span className="experience-badge">{exp.type}</span>
-                  </div>
+          <TimelineCard>
+            {experiences.map((exp, index) => (
+              <TimelineEntry
+                key={exp.id}
+                icon={<Briefcase size={19} strokeWidth={1.8} />}
+                isLast={index === experiences.length - 1}
+                labelledBy={`${exp.id}-role`}
+              >
+                <div className="experience-entry">
+                  <h3 id={`${exp.id}-role`} className="experience-role">
+                    {exp.role}
+                  </h3>
                   <p className="experience-company">
                     {exp.organization} {exp.location ? `· ${exp.location}` : ""}
+                  </p>
+                  <p className="experience-period">
+                    <Calendar size={12} aria-hidden="true" />
+                    {exp.period} · {exp.type}
                   </p>
                   <p className="experience-desc">{exp.description}</p>
                   <ul className="experience-tech" aria-label="Technologies used">
@@ -57,9 +63,9 @@ export function ExperienceSection() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </TimelineEntry>
             ))}
-          </div>
+          </TimelineCard>
         ) : (
           <div className="experience-placeholder-card">
             <div className="placeholder-topline">

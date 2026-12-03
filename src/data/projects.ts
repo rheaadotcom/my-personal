@@ -1,9 +1,9 @@
 import {
-  Brain,
   CalendarDays,
   GraduationCap,
   Lightbulb,
   Scale,
+  ShoppingCart,
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
@@ -39,6 +39,7 @@ export const projects = [
       "Lucide React",
     ],
     githubUrl: "https://github.com/rheaadotcom/ai-vakil",
+    liveDemoUrl: "https://ai-vakil-dev.vercel.app/",
     image: "/images/projects/ai-vakil.png",
     imageAlt: "AI Vakil legal document workspace and AI intelligence preview",
     displayUrl: "github.com/rheaadotcom/ai-vakil",
@@ -61,7 +62,7 @@ export const projects = [
       "MongoDB",
     ],
     githubUrl: "https://github.com/rheaadotcom/people-priorities",
-    liveDemoUrl: "https://people-priorities.vercel.app",
+    liveDemoUrl: "https://people-priorities-theta.vercel.app/",
     image: "/images/projects/people-priorities.png",
     imageAlt:
       "People's Priorities smart governance platform and command center dashboard preview",
@@ -116,26 +117,25 @@ export const projects = [
     icon: GraduationCap,
     featured: true,
   },
-  {
-    id: "cognito-lab",
-    name: "CognitoLab",
-    category: "Cognitive Research SaaS",
+   {
+    id: "shoppilot",
+    name: "ShopPilot",
+    category: "E-commerce Platform", // TODO: adjust
     description:
-      "A research-grade SaaS platform empowering scientists and educators to build, run, and analyze web-based psychological tasks with millisecond-accurate reaction time data.",
+      "A smart shopping web app that helps users discover products, compare options, and make faster, better-informed buying decisions.", // TODO: rewrite
     technologies: [
       "React",
       "TypeScript",
       "Tailwind CSS",
-      "Vite",
-      "Data Analytics",
-    ],
-    liveDemoUrl: "https://cognito-lab.vercel.app/",
-    image: "/images/projects/cognito-lab.png",
-    imageAlt:
-      "CognitoLab cognitive research experiment builder and analytics dashboard preview",
-    displayUrl: "cognito-lab.vercel.app",
+      "Vercel",
+    ], // TODO: match the repo's real stack
+    liveDemoUrl: "https://shop-pilot-three.vercel.app/",
+    githubUrl: "https://github.com/rheaadotcom/ShopPilot", // only if your type has this field
+    image: "/images/projects/shoppilot.png",
+    imageAlt: "ShopPilot app preview", // TODO: describe the screenshot
+    displayUrl: "shop-pilot-three.vercel.app",
     rotation: "-1.2deg",
-    icon: Brain,
+    icon: ShoppingCart,
     featured: true,
   },
   {
@@ -151,6 +151,7 @@ export const projects = [
       "Vite",
       "UI/UX Design",
     ],
+    githubUrl: "https://github.com/rheaadotcom/wall-calender",
     liveDemoUrl: "https://wall-calender-three.vercel.app/",
     image: "/images/projects/wall-calender.png",
     imageAlt:

@@ -1,5 +1,6 @@
 import { BookOpen, GraduationCap } from "lucide-react";
 import { educationItems } from "@/data/education";
+import { TimelineCard, TimelineEntry } from "@/components/ui/timeline-card";
 
 export function EducationSection() {
   return (
@@ -23,71 +24,48 @@ export function EducationSection() {
           </p>
         </header>
 
-        <div className="education-timeline">
-          {educationItems.map((item) => {
-            const Icon =
-              item.type === "undergraduate" ? GraduationCap : BookOpen;
+        <TimelineCard>
+          {educationItems.map((item, index) => {
+            const icon =
+              item.type === "undergraduate" ? (
+                <GraduationCap size={20} strokeWidth={1.8} />
+              ) : (
+                <BookOpen size={20} strokeWidth={1.8} />
+              );
             return (
-              <article
+              <TimelineEntry
                 key={item.id}
-                className={`education-card education-card-${item.type}`}
-                aria-labelledby={`${item.id}-title`}
+                icon={icon}
+                isLast={index === educationItems.length - 1}
+                labelledBy={`${item.id}-title`}
               >
-                {/* Left accent bar */}
-                <div className="education-accent-bar" aria-hidden="true" />
-
-                <div className="education-card-inner">
-                  {/* Icon */}
-                  <div className="education-icon-frame" aria-hidden="true">
-                    <Icon size={20} strokeWidth={1.8} />
-                  </div>
-
-                  {/* Body */}
-                  <div className="education-card-body">
-                    <div className="education-topline">
-                      <span className="education-period">{item.period}</span>
-                      <span
-                        className={`education-type-badge education-badge-${item.type}`}
-                      >
-                        {item.type === "undergraduate"
-                          ? "Undergraduate · Class of 2027"
-                          : "Senior Secondary"}
-                      </span>
-                    </div>
-
-                    <h3
-                      id={`${item.id}-title`}
-                      className="education-degree"
-                    >
-                      {item.degree}
-                    </h3>
-
-                    <p className="education-institution">
+                <div className="education-entry">
+                  <p className="education-institution">
+                    <span className="education-institution-name">
                       {item.institution}
-                      <span className="education-location">
-                        {" "}
-                        · {item.location}
-                      </span>
-                    </p>
-
-                    <p className="education-stream">{item.stream}</p>
-
-                    {item.result && (
-                      <div className="education-result-row">
-                        <span className="education-result-label">
-                          {item.resultLabel}
-                        </span>
-                        <span className="education-result-value">
-                          {item.result}
-                        </span>
-                      </div>
-                    )}
-                  </div>
+                    </span>
+                    <span className="education-location">
+                      {" "}· {item.location}
+                    </span>
+                  </p>
+                  <h3 id={`${item.id}-title`} className="education-degree">
+                    {item.degree}
+                  </h3>
+                  <p className="education-period">
+                    {item.period}
+                    {item.resultLabel === "Expected graduation" &&
+                      ` · Expected graduation ${item.result}`}
+                  </p>
+                  <p className="education-stream">
+                    {item.stream}
+                    {item.resultLabel === "Percentage" &&
+                      ` · Percentage: ${item.result}`}
+                  </p>
                 </div>
-              </article>
+              </TimelineEntry>
             );
           })}
-        </div>
+        </TimelineCard>
       </div>
     </section>
   );
